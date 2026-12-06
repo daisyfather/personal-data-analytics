@@ -1,0 +1,6 @@
+# Local personal material — never rely on ignore as security control
+private/
+*.local.yaml
+.env
+.env.*
+__pycache__/
