@@ -1,5 +1,33 @@
 # Personal Data & Analytics Body of Knowledge (PDA-BoK)
 
-Khung phát triển chuyên môn dữ liệu có chiều sâu, hiểu kinh doanh, tư duy phân tích và năng lực dẫn dắt tổ chức.
+> Muốn trở thành một chuyên gia có chiều sâu về dữ liệu, hiểu kinh doanh, có tư duy phân tích và có khả năng dẫn dắt tổ chức, thì cần sở hữu hệ thống kiến thức và năng lực nào?
 
-Repository là nguồn tham chiếu chung, độc lập với AI Agent và phiên hội thoại. Nội dung công khai chỉ gồm kiến thức tổng quát, ví dụ giả lập và quy trình học tập; không lưu dữ liệu nội bộ hoặc minh chứng cá nhân nhạy cảm.
+Một hệ thống học tập, quản lý kiến thức và đánh giá năng lực có version control, độc lập với AI Agent và conversation. Framework v0.2: 9 domains, 59 knowledge groups.
+
+## Start here
+
+1. [AGENTS.md](AGENTS.md) — hợp đồng làm việc cho mọi Agent.
+2. [Vision](framework/vision.md) và [Principles](framework/principles.md).
+3. [Taxonomy](framework/taxonomy.yaml) và [Mindmap](framework/mindmap.md).
+4. [Assessment rubric](framework/assessment-rubric.md).
+5. [Roadmap](learning/roadmap.md) và [Learning protocol](learning/session-protocol.md).
+6. Pilot: [03.03.01 Grain & Business Process](knowledge/03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md).
+
+## Data ownership
+
+Taxonomy định nghĩa ID; knowledge lưu bài học; learning/progress lưu tiến trình theo topic; assessment/topics lưu đánh giá theo topic; sessions lưu handoff bất biến. Không lưu cùng một trạng thái chính thức ở nhiều nơi. Main là bản đã duyệt; làm việc trên branch và PR.
+
+Repo công khai: chỉ kiến thức tổng quát, ví dụ giả lập, template. Không commit hồ sơ cá nhân, code/tài liệu nội bộ, tên hệ thống, credentials, dữ liệu khách hàng hoặc minh chứng nhạy cảm. Dùng kho riêng do người học kiểm soát cho minh chứng thật. Không chuyển dữ liệu ngân hàng sang kho cá nhân nếu chưa được phép.
+
+## Structure
+
+- framework/ — vision, principles, taxonomy, rubric
+- knowledge/ — 9 lĩnh vực
+- learning/ — roadmap, protocol, progress, sessions
+- assessment/ — rubric implementation, topic records
+- experience/ — hướng dẫn lưu minh chứng an toàn
+- portfolio/ — hướng dẫn
+- templates/ — chuẩn đầu ra
+- references/ — tài liệu tham khảo
+
+Framework là v0.2; bootstrap repo chưa phải release hoàn chỉnh.
