@@ -1,0 +1,34 @@
+version: "0.1"
+# Track is a scheduling view, not taxonomy or topic progress.
+tracks:
+  - id: A
+    name: Technical Depth
+    domain_ids: ["03"]
+    status: active
+    entry_ref: "03.03.01"
+    entry_kind: topic
+  - id: B
+    name: Analytics & Data Products
+    domain_ids: ["06"]
+    status: onboarding
+    entry_ref: "06.01"
+    entry_kind: knowledge_group
+  - id: C
+    name: Analytical Thinking
+    domain_ids: ["02"]
+    status: planned
+    entry_ref: "02.01"
+    entry_kind: knowledge_group
+  - id: D
+    name: Leadership
+    domain_ids: ["09"]
+    status: planned
+    entry_ref: "09.02"
+    entry_kind: knowledge_group
+policy:
+  max_initial_active_tracks: 2
+  activate_additional_tracks: owner_approval
+  session_scope: one_topic
+  conversation_scope: knowledge_group
+  progress_source: learning/progress
+  assignment_source: framework/agent-assignments.yaml
