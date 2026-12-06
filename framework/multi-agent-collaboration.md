@@ -25,6 +25,20 @@ Read [assignments](agent-assignments.yaml) and [tracks](../learning/tracks.yaml)
 
 These are boundaries for collaboration, not newly registered topics. Some referenced topics have no lesson yet. Link to a group or registered ID and mark missing material as pending; never invent a completed prerequisite. Explain the minimum needed in a lesson, then link the canonical topic instead of duplicating a full chapter. Where domain boundaries are ambiguous, record the question and propose a framework PR.
 
+### Agreed ownership decisions (Domain 03 / 06, 2026-12-06)
+Proposed by the Domain 03 lead in the PR #3 review and accepted by the owner with curriculum v0.2.
+
+| Topic area | Domain 03 owns | Domain 06 owns |
+|---|---|---|
+| Grain | Stored fact grain (physical/business grain) | Logical grain |
+| Dimensional design | Fact, dimension, star schema, conformed dimension | Exposure of dimensions and relationships in the semantic model |
+| Aggregation | Measure additivity at fact level | Semantic aggregation rules, query resolution |
+| Aggregates | Physical aggregate design | Aggregate navigation |
+| Metrics | — | Business metric implementation |
+| Specifications | Fact specification declares physical/business grain ([fact-design](../templates/fact-design.md)) | Semantic model specification declares logical grain and references the fact design ([semantic-model-spec](../templates/semantic-model-spec.md)) |
+
+Aggregate design requires coordination: 03 decides what is stored, 06 decides how it is declared and navigated, and both confirm which queries may use it. Other domains: 06 owns semantic contracts for AI consumption, 08 owns AI application implementation, query generation, guardrails and AI evaluation. Regulatory business definitions stay in 01 (01.05); reporting implementation and correctness stay in 06. Open (not a blocker): how a semantic layer should handle partially conformed dimensions, revisited when 03.03.04 has a lesson.
+
 ## Git workflow and concurrency
 1. Fetch latest main; record its commit SHA. Read AGENTS, taxonomy, rubric, assignments, tracks, and session protocol.
 2. Domain discovery uses curriculum/DD-slug. Topic registration uses a dedicated framework PR; owner approves IDs before official lesson/progress files are created. Do not silently change existing IDs or top-level groups.
