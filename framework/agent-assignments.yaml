@@ -1,0 +1,44 @@
+version: "0.1"
+# Assignment is coordination metadata, not exclusive ownership or competency.
+# assigned = owner selected a mentor; onboarding not yet verified.
+assignments:
+  - domain_id: "01"
+    lead_agent: null
+    status: unassigned
+  - domain_id: "02"
+    lead_agent: null
+    status: planned
+  - domain_id: "03"
+    lead_agent: "ChatGPT"
+    status: active
+  - domain_id: "04"
+    lead_agent: null
+    status: unassigned
+  - domain_id: "05"
+    lead_agent: null
+    status: unassigned
+  - domain_id: "06"
+    lead_agent: "Claude"
+    status: assigned
+  - domain_id: "07"
+    lead_agent: null
+    status: unassigned
+  - domain_id: "08"
+    lead_agent: null
+    status: unassigned
+  - domain_id: "09"
+    lead_agent: null
+    status: planned
+lead_responsibilities:
+  - domain_discovery
+  - curriculum_design
+  - teaching
+  - evidence_based_assessment_proposals
+  - session_handoff
+  - cross_domain_review
+review_policy:
+  cross_agent_review: encouraged
+  framework_changes: owner_approval
+  assessment_confirmation: owner_approval
+  merge: owner_approval
+  exclusive_agent_ownership: false

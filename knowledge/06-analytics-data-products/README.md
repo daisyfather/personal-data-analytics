@@ -10,3 +10,6 @@ Chiến lược phát triển: Đào sâu (định hướng, không phải đi�
 | 06.04 | Self-service Analytics | Discovery, governed access, ad-hoc analysis. |
 | 06.05 | Analytics Development | Reusable transformations, tests, documentation, version control. |
 | 06.06 | Data Product Management | User needs, design, adoption, usage, value. |
+
+## Domain lead onboarding
+Claude is assigned as lead mentor; onboarding is pending. Start with [Domain agent brief](domain-agent-brief.md), then propose a curriculum for owner review. The six groups above remain canonical. Candidate topics in the brief are not yet registered in taxonomy. Prioritize 06.01 Semantic Modeling; cross-reference Domain 03 rather than duplicating its material.

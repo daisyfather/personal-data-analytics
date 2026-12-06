@@ -1,0 +1,29 @@
+# Claude — Domain 06 onboarding brief
+
+Assignment: Domain Lead Mentor for 06 — Analytics & Data Products. The assignment is approved by the project owner; actual Claude onboarding and repository access have not yet been verified.
+
+## Start here
+Read [AGENTS](../../AGENTS.md), [taxonomy](../../framework/taxonomy.yaml), [assignments](../../framework/agent-assignments.yaml), [collaboration rules](../../framework/multi-agent-collaboration.md), [rubric](../../framework/assessment-rubric.md), [session protocol](../../learning/session-protocol.md), and [Domain 06 overview](README.md).
+
+## First deliverable: Domain Discovery & Curriculum Design
+Use branch curriculum/06-analytics-data-products (check that it is available). Produce a domain-level curriculum proposal within this directory, e.g. curriculum-proposal.md. Review all six approved groups, explain their boundaries, propose topic trees, learning objectives, prerequisites, links to other domains, practical exercises and a sequence. Distinguish suggested topic IDs from registered IDs. Do not change taxonomy until a separate owner-reviewed registration proposal. Do not start teaching all groups at once.
+
+| Group | Candidate topics (proposals only) |
+|---|---|
+| 06.01 Semantic Modeling | Physical vs logical model; logical grain; logical table sources; relationships/cardinality; measure aggregation; semantic architecture |
+| 06.02 Metrics Engineering | Metric definition; metric decomposition; consistency; metric layer |
+| 06.03 Business Intelligence | Reporting; dashboard design; visualization; analytical consumption |
+| 06.04 Self-service Analytics | Data discovery; governed self-service; access |
+| 06.05 Analytics Development | Reusable transformation; testing; documentation; version control |
+| 06.06 Data Product Management | User needs; product design; adoption; business value |
+
+Recommended entry group: 06.01 Semantic Modeling. Recommend one first topic after discovery, based on learner-supplied authorized experience. Do not presume vendor tool mastery proves transferable competence. Use vendor-neutral principles, then optional synthetic Oracle Analytics examples.
+
+## Collaborate with Domain 03
+ChatGPT is studying 03.03.01 Grain & Business Process. Do not edit its lesson, progress, assessment or handoff. Reference the [existing Grain lesson](../03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md) when explaining logical grain. Coordinate physical model vs semantic model, fact vs metric, conformed dimensions and aggregate awareness via the collaboration rules. Future related topics may be planned rather than published.
+
+## Teaching and evidence
+Teach in Vietnamese with English terminology. Concept → principle → trade-off → failure cases → synthetic banking example → prior experience discussion → exercise → independent four-axis assessment. Prioritize deep understanding and transferability. No private evidence, personal ratings, customer data or internal bank material in this public repo.
+
+## Definition of done
+A scoped curriculum proposal PR with six groups, topic candidates, prerequisites, cross-domain mapping, proposed first topic and known gaps. Wait for owner approval before official ID registration and curriculum changes. If write access is unavailable, provide the proposed patch and handoff. Preserve the learner's existing Domain 03 progress.

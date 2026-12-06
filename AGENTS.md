@@ -20,3 +20,6 @@ Record topic ID, date, baseline commit, lesson summary, sources, exercise result
 
 ## Privacy
 This repository is public at bootstrap. No personal profile, employment specifics, internal schemas, production data, code, credentials or private assessments. Use fictional examples and blank templates. Store authorized personal records separately in a private workspace, referencing only non-sensitive identifiers when appropriate.
+
+## Domain lead coordination
+Read framework/agent-assignments.yaml, learning/tracks.yaml and framework/multi-agent-collaboration.md before starting. Lead mentors cover domains; conversations may cover a knowledge group; sessions focus on one registered topic. Domain discovery may precede registration: propose curriculum on a scoped branch, then obtain owner approval for canonical taxonomy changes. Do not publish progress for unregistered topics. Link canonical concepts across domains; never overwrite another topic's in-progress files. Check open PRs and coordinate one writer per topic. Agent assignment is not a permission grant or exclusive ownership. Claude's entry point is CLAUDE.md; all clients must explicitly load the shared rules if their automatic instruction loading differs.

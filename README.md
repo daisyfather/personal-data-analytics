@@ -31,3 +31,13 @@ Repo công khai: chỉ kiến thức tổng quát, ví dụ giả lập, templat
 - references/ — tài liệu tham khảo
 
 Framework là v0.2; bootstrap repo chưa phải release hoàn chỉnh.
+
+## Multi-agent learning
+
+Domain lead ownership, topic-based sessions. See [agent assignments](framework/agent-assignments.yaml), [learning tracks](learning/tracks.yaml), and [collaboration rules](framework/multi-agent-collaboration.md).
+
+- ChatGPT: Domain 03 — continue the existing Grain pilot.
+- Claude: Domain 06 — start with [onboarding brief](knowledge/06-analytics-data-products/domain-agent-brief.md) and [CLAUDE.md](CLAUDE.md).
+- Domains 02 and 09: planned, not yet active.
+
+All agents are replaceable. Read the latest merged state; one topic per session; no automatic merge.
