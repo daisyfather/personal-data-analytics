@@ -11,20 +11,21 @@ Một hệ thống học tập, quản lý kiến thức và đánh giá năng l
 3. [Taxonomy](framework/taxonomy.yaml) và [Mindmap](framework/mindmap.md).
 4. [Assessment rubric](framework/assessment-rubric.md).
 5. [Knowledge mastery standard](framework/knowledge-mastery.md) and [Vietnamese banking case guide](framework/banking-context.md) — required for all mentors and topics; Embedded Business Learning reinforces Domain 01 across all domains without changing its assessment automatically.
-6. [Roadmap](learning/roadmap.md) và [Learning protocol](learning/session-protocol.md).
-7. Pilot: [03.03.01 Grain & Business Process](knowledge/03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md).
+6. [Knowledge Management](framework/knowledge-management.md) và [Git Branching Rules](framework/git-branching-rules.md) — chuẩn đầu ra và quy tắc nhánh cho mọi agent.
+7. [Roadmap](learning/roadmap.md) và [Learning protocol](learning/session-protocol.md).
+8. Pilot: [03.03.01 Grain & Business Process](knowledge/03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md).
 
 ## Data ownership
 
-Taxonomy định nghĩa ID; knowledge lưu bài học; learning/progress lưu tiến trình theo topic; assessment/topics lưu đánh giá theo topic; sessions lưu handoff bất biến. Không lưu cùng một trạng thái chính thức ở nhiều nơi. Main là bản đã duyệt; làm việc trên branch và PR.
+Taxonomy định nghĩa ID; knowledge lưu bài học; learning/progress lưu tiến trình theo topic; assessment/topics lưu đánh giá theo topic; sessions lưu handoff bất biến; clarifications lưu câu hỏi lâu dài chưa tích hợp vào bài chuẩn. Review sheets và handbooks là tổng hợp dẫn chiếu, không phải nguồn định nghĩa thứ hai. Không lưu cùng một trạng thái chính thức ở nhiều nơi. Main là bản đã duyệt; làm việc trên branch và PR.
 
 Repo công khai: chỉ kiến thức tổng quát, ví dụ giả lập, template. Không commit hồ sơ cá nhân, code/tài liệu nội bộ, tên hệ thống, credentials, dữ liệu khách hàng hoặc minh chứng nhạy cảm. Dùng kho riêng do người học kiểm soát cho minh chứng thật. Không chuyển dữ liệu ngân hàng sang kho cá nhân nếu chưa được phép.
 
 ## Structure
 
-- framework/ — vision, principles, taxonomy, rubric, knowledge mastery and banking case guide
+- framework/ — vision, principles, taxonomy, rubric, knowledge mastery, banking context, knowledge management and branching rules
 - knowledge/ — 9 lĩnh vực
-- learning/ — roadmap, protocol, progress, sessions
+- learning/ — roadmap, protocol, progress, sessions, clarifications
 - assessment/ — rubric implementation, topic records
 - experience/ — hướng dẫn lưu minh chứng an toàn
 - portfolio/ — hướng dẫn

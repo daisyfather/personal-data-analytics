@@ -9,12 +9,14 @@ related_topics: []
 ---
 # Topic
 
-Follow [knowledge mastery](../framework/knowledge-mastery.md) and [banking context](../framework/banking-context.md) when authoring; adjust these links when copying to the lesson directory.
+Follow [knowledge mastery](../framework/knowledge-mastery.md) and [banking context](../framework/banking-context.md) and [knowledge management](../framework/knowledge-management.md) when authoring; adjust these links when copying to the lesson directory.
 
 ## Learning objectives and prerequisites
 ## Core concepts and definitions
 ## Fundamental principles and design rules
 ## Mechanisms, mental models and distinctions
+## Important insights and misconceptions
+<!-- Capture durable clarifications/corrections; link rather than duplicate other topics. -->
 ## Trade-offs, failure modes and anti-patterns
 ## Worked synthetic Vietnamese banking case
 <!-- Business question, product/process, assumptions, data and validation; use a contrasting context when useful. -->
@@ -28,4 +30,6 @@ Follow [knowledge mastery](../framework/knowledge-mastery.md) and [banking conte
 | | Must Master / Must Understand / Should Know / Reference Knowledge | |
 ## Mastery and retention checks
 <!-- Unaided checks and delayed retrieval prompts for essentials; no personal scores in public lessons. -->
+## Review questions and linked artifacts
+<!-- Retrieval prompts, standalone cases and review sheets when relevant. -->
 ## Cross-topic connections, references and limitations
