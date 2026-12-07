@@ -31,3 +31,31 @@ Use realistic, fictional or synthetic banking scenarios across PDA-BoK. Prioriti
 ## Example: grain transfer across products
 
 A loan disbursement is an event; a savings account EOD balance is a snapshot; a card authorization is not necessarily a posted purchase; an LC amendment is not a new LC issuance. A payment instruction can have multiple messages and ledger entries. Identify the business process first, declare the grain in business language, then select dimensions/measures and check duplicate/aggregation risk. This tests the same data principle without treating all products as loans.
+
+## Embedded Business Learning (EBL) — cross-domain reinforcement of Domain 01
+
+Every substantive banking case in any domain must include a compact business-context explanation, proportional to the topic and learner's familiarity. EBL is a teaching mechanism, not a new domain, topic, competency axis or parallel curriculum. Use the following five lenses as prompts; combine them in a short paragraph or table rather than forcing five headings:
+
+| Lens | Question |
+|---|---|
+| Business Purpose | What customer or bank need does the product/process serve? |
+| Business Lifecycle | What are the relevant actors, events, states and transitions? |
+| Business Rules | What assumptions or rules determine valid behavior, scope, timing and amounts? |
+| Business Data | Which entities, events, balances and relationships arise, and why? |
+| Business Value | What revenue, cost, service, risk or control outcome matters? |
+
+Cover the lenses relevant to the data problem, explicitly state important assumptions, and keep the main technical learning objective primary. For an unfamiliar product, give the minimum business primer needed to reason independently. For a familiar product, use a brief recap and focus on a new distinction or failure mode. Do not turn a technical lesson into a full banking-product chapter or require a separate exercise for every lens. Ad-hoc clarifications may remain brief.
+
+### Canonical Domain 01 mapping
+
+Link each substantive case to one or more relevant existing knowledge groups in [Domain 01](../knowledge/01-business-domain/README.md): 01.01 Business Model, 01.02 Business Processes, 01.03 Banking Products, 01.04 Financial Management, 01.05 Risk & Compliance, 01.06 Business Strategy. Use a registered topic ID only if confirmed in taxonomy; otherwise use the group ID and mark an unresolved topic as pending. Domain 01 owns canonical business concepts; the current domain owns its technical application. Do not duplicate canonical chapters or invent topic IDs.
+
+At session handoff record the generic case area, business concepts reinforced, Domain 01 group/topic references and any unresolved business questions for future study. This is descriptive coverage, not evidence of Domain 01 mastery or completion. A technical exercise may reveal a business gap; route it to Domain 01 without modifying its progress, assessment or files. Actual personal gaps, evidence and check results belong only in authorized private records. Formal Domain 01 competency requires its own registered-topic assessment and owner confirmation.
+
+### Worked example: credit card payment lifecycle (illustrative)
+
+Purpose: a customer pays a merchant using a credit facility; the bank manages exposure, fees and repayment. Lifecycle: authorization may reserve capacity, clearing supplies financial details, posting records a balance movement, settlement transfers funds between parties, and subsequent reversals/refunds may change amounts. Actual sequence and rules depend on the issuer, scheme and implementation; do not treat authorization as proof of posting or assume a one-to-one relationship. Data: authorization event, clearing record, posting, settlement record, statement cycle and limit/balance snapshots. Value/control: reconcile financial movements and distinguish spending, outstanding exposure and available limit. Technical application: design event identity and idempotency (Domain 04) or define posted purchase metrics (Domain 06). Domain 01 links: 01.02, 01.03, 01.05. Unresolved product-specific rules are pending verification, not universal facts.
+
+### Case diversity and progression
+
+Use the existing catalogue as the shared pool rather than creating a second list. Rotate business areas and revisit a product from a different data or business lens when useful. A later Domain 01 session can use previous generic case references to consolidate concepts, compare products and target gaps; exposure in other domains does not automatically satisfy its CKR. For real Vietnamese regulatory, accounting or payment-scheme claims, verify authoritative current sources and effective dates or label the case as illustrative.

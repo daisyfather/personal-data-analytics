@@ -18,6 +18,8 @@ Follow [knowledge mastery](../framework/knowledge-mastery.md) and [banking conte
 ## Trade-offs, failure modes and anti-patterns
 ## Worked synthetic Vietnamese banking case
 <!-- Business question, product/process, assumptions, data and validation; use a contrasting context when useful. -->
+### Embedded Business Learning (within the case; combine into a concise paragraph if suitable)
+<!-- Relevant purpose, lifecycle, rules, data, value/control; existing Domain 01 group/topic references; unresolved business questions. Do not duplicate Domain 01 or assert mastery. -->
 ## Practice and validation
 <!-- Independent exercise or scenario, expected reasoning/checks; distinguish worked solution from assessment. -->
 ## Core Knowledge Requirements

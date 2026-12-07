@@ -10,7 +10,7 @@ Một hệ thống học tập, quản lý kiến thức và đánh giá năng l
 2. [Vision](framework/vision.md) và [Principles](framework/principles.md).
 3. [Taxonomy](framework/taxonomy.yaml) và [Mindmap](framework/mindmap.md).
 4. [Assessment rubric](framework/assessment-rubric.md).
-5. [Knowledge mastery standard](framework/knowledge-mastery.md) and [Vietnamese banking case guide](framework/banking-context.md) — required for all mentors and topics.
+5. [Knowledge mastery standard](framework/knowledge-mastery.md) and [Vietnamese banking case guide](framework/banking-context.md) — required for all mentors and topics; Embedded Business Learning reinforces Domain 01 across all domains without changing its assessment automatically.
 6. [Roadmap](learning/roadmap.md) và [Learning protocol](learning/session-protocol.md).
 7. Pilot: [03.03.01 Grain & Business Process](knowledge/03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md).
 

@@ -6,7 +6,7 @@
 - Existing knowledge groups (from canonical taxonomy):
 - Domain objectives and scope:
 - Domain/group Core Knowledge Requirements and practical outcomes:
-- Banking case coverage plan (varied product areas):
+- Banking case coverage plan (varied product areas, embedded business concepts and canonical Domain 01 links):
 - Proposed topic tree per group (not registered until approved):
 - Prerequisites and cross-domain references:
 - Canonical vs complementary knowledge boundaries:
