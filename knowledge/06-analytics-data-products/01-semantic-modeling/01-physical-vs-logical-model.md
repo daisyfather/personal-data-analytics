@@ -2,7 +2,7 @@
 id: "06.01.01"
 title: "Physical vs Logical Model"
 parent: "06.01"
-version: "0.2"
+version: "0.3"
 language: vi
 prerequisites: []
 recommended: ["03.03.01"]
@@ -10,7 +10,7 @@ related_topics: ["03.02", "03.03.02", "03.03.05", "03.05", "06.01.02", "06.01.03
 ---
 # Physical vs Logical Model
 
-Theo [knowledge mastery](../../../framework/knowledge-mastery.md) và [banking context](../../../framework/banking-context.md). Topic mở đầu của 06.01 Semantic Modeling. Mọi ví dụ là giả lập; quy tắc nghiệp vụ trong case là giả định minh họa, không phải chính sách của ngân hàng cụ thể hay quy định pháp lý.
+Theo [knowledge mastery](../../../framework/knowledge-mastery.md), [banking context](../../../framework/banking-context.md) và [knowledge management](../../../framework/knowledge-management.md). Đây là Knowledge Note chuẩn của topic; không duy trì bản ghi chép trùng lặp ở nơi khác. Topic mở đầu của 06.01 Semantic Modeling. Mọi ví dụ là giả lập; quy tắc nghiệp vụ trong case là giả định minh họa, không phải chính sách của ngân hàng cụ thể hay quy định pháp lý.
 
 ## Learning objectives and prerequisites
 
@@ -189,6 +189,23 @@ Dữ liệu mẫu (đơn vị giả lập), tỷ giá USD ngày 30/11 = 25:
 
 Lớp công cụ là Reference/Should Know; nguyên lý ở trên không đổi giữa ba cách.
 
+## Important insights and misconceptions
+
+Chắt lọc từ các buổi học 2026-12-06 và 2026-12-07 (chỉ giữ phần tổng quát, không có thông tin cá nhân).
+
+| # | Nhầm lẫn hay gặp | Hiểu đúng |
+|---|---|---|
+| 1 | "View đã ẩn bảng gốc nên view là semantic layer" | View phân tầng chỉ đạt nửa contract (một nguồn định nghĩa). Nó không sinh truy vấn theo câu hỏi và không gắn quy tắc cộng vào measure. |
+| 2 | "Cộng số dư theo thời gian không sai, chỉ vô nghĩa" | Tổng số dư qua các ngày là tích số dư (balance-days), có nghĩa riêng: tử số của số dư bình quân và nền tính lãi. Lỗi nằm ở việc gắn nhãn nó là "số dư". Mỗi nghĩa là một measure riêng (DR4). |
+| 3 | "Grain là hợp đồng × ngày" | Grain phải dùng đúng thực thể nghiệp vụ. Hợp đồng hạn mức có thể có nhiều khế ước nhận nợ; dư nợ phát sinh ở mức khế ước. Gọi sai tên thực thể dẫn tới join sai và fan-out. |
+| 4 | "Stock cộng được theo mọi chiều trừ thời gian" | Còn hai ngoại lệ: số tiền nguyên tệ chỉ cộng sau quy đổi cùng đơn vị (tỷ giá của ngày nào phải được chốt); đếm khách hàng là distinct count, vi phạm disjointness khi một khách thuộc nhiều nhóm. |
+| 5 | "Có BI tool có semantic layer thì báo cáo đã dùng semantic layer" | SQL viết tay trực tiếp (direct query) bỏ qua bước 2–7 của query resolution. Mỗi báo cáo như vậy là một bản định nghĩa mới. |
+| 6 | "Khóa cứng đầu ra là cách làm sai" | Là trade-off hợp lý cho báo cáo định kỳ (đổi linh hoạt lấy chắc chắn). Cái giá: số view tăng theo số câu hỏi; người dùng tự cộng lại ngoài hệ thống, đẩy lỗi ra chỗ không kiểm soát được. |
+| 7 | "Hai báo cáo lệch là do định nghĩa nằm hai nơi" | Đó là giả thuyết hàng đầu, chưa phải kết luận. Loại trừ trước: ngày chốt khác, tỷ giá khác, phạm vi khác, cache cũ. Sửa bền vững: một tầng cho rule, báo cáo không đọc bảng gốc chưa áp rule, golden query đối soát. |
+| 8 | "Logical model là tầng ER chuẩn hóa" | Đó là nghĩa của 03.02. Trong Domain 06, logical model là mô hình nghiệp vụ phục vụ truy vấn phân tích. |
+| 9 | "Thay đổi nào cũng là thay đổi model" | Phép thử NP1: thay đổi có làm số đổi không? Có là logical; không là physical (partition, aggregate, index). |
+| 10 | "Model lịch sử khó sửa thì giữ nguyên hoặc làm lại toàn bộ" | Thay dần (strangler): dựng song song, chuyển từng measure, đối soát, rồi khai tử. |
+
 ## Practice and validation
 
 Bài tập độc lập (bối cảnh thẻ tín dụng, khác case đã giải). EBL tối thiểu: giao dịch thẻ đi qua authorization (giữ hạn mức), clearing (thông tin tài chính), posting (ghi nhận vào dư nợ thẻ), có thể có reversal/refund; trình tự cụ thể phụ thuộc tổ chức thẻ và ngân hàng (minh họa, liên kết 01.02, 01.03, 01.05).
@@ -229,6 +246,10 @@ Câu hỏi truy hồi không xem tài liệu (đổi bối cảnh mỗi lần):
 - Hai báo cáo cùng tên lệch số: các giả thuyết, thứ tự kiểm tra, cách sửa để không lặp lại.
 
 Lịch mặc định cho Must Master: khoảng +1, +7, +30, +90 ngày sau khi đạt kiểm tra độc lập. Kết quả cá nhân lưu ở kho riêng, không lưu trong repo.
+
+## Review questions and linked artifacts
+
+Câu hỏi truy hồi nằm ở mục "Mastery and retention checks". Case chính (CASA), case đối chiếu (dư nợ đa tiền tệ) và bài tập độc lập (thẻ tín dụng) nằm ngay trong note này; chưa cần file case riêng. Review sheet và mindmap của nhóm 06.01 sẽ tạo khi hợp nhất nhóm (chưa tạo).
 
 ## Cross-topic connections, references and limitations
 
