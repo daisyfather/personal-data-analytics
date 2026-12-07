@@ -21,3 +21,8 @@
 - Add shared CKR tiers, independent mastery checks, adaptive retention and principle-driven practical learning guidance.
 - Add diverse synthetic Vietnamese banking case guide; update shared agent entry points, session protocol, four-axis rubric and templates, including Domain 06 brief.
 - Apply to all domains on merge; legacy lessons adopt at next coordinated resume. No taxonomy, active topic state, historical handoff or confirmed assessment changes.
+
+## Embedded Business Learning — 2026-12-07
+- Extend the shared banking guide with five business lenses, canonical Domain 01 mapping, proportional teaching and descriptive handoff requirements.
+- Update shared agent entry points, mastery standard, protocol, collaboration, templates, Domain 01 overview and Domain 06 brief. Resume from latest merged main without resetting existing sessions.
+- No taxonomy, assignments, historical handoffs, topic progress or personal competency changes. Business exposure is not formal Domain 01 mastery.
