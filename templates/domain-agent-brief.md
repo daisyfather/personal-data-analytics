@@ -5,6 +5,8 @@
 - Assigned mentor / assignment status:
 - Existing knowledge groups (from canonical taxonomy):
 - Domain objectives and scope:
+- Domain/group Core Knowledge Requirements and practical outcomes:
+- Banking case coverage plan (varied product areas, embedded business concepts and canonical Domain 01 links):
 - Proposed topic tree per group (not registered until approved):
 - Prerequisites and cross-domain references:
 - Canonical vs complementary knowledge boundaries:
@@ -15,4 +17,4 @@
 - Branch / PR / validation / known gaps:
 - Next action after owner review:
 
-Do not start the whole domain as one session. Use Vietnamese explanations and preserve English technical terms. Follow AGENTS.md and the four-axis rubric. Do not claim topic IDs are registered until the taxonomy PR is merged.
+Do not start the whole domain as one session. Use Vietnamese explanations and preserve English technical terms. Follow AGENTS.md, the four-axis rubric, [knowledge mastery](../framework/knowledge-mastery.md) and [banking context](../framework/banking-context.md). Do not claim topic IDs are registered until the taxonomy PR is merged.

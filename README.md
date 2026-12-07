@@ -10,8 +10,9 @@ Một hệ thống học tập, quản lý kiến thức và đánh giá năng l
 2. [Vision](framework/vision.md) và [Principles](framework/principles.md).
 3. [Taxonomy](framework/taxonomy.yaml) và [Mindmap](framework/mindmap.md).
 4. [Assessment rubric](framework/assessment-rubric.md).
-5. [Roadmap](learning/roadmap.md) và [Learning protocol](learning/session-protocol.md).
-6. Pilot: [03.03.01 Grain & Business Process](knowledge/03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md).
+5. [Knowledge mastery standard](framework/knowledge-mastery.md) and [Vietnamese banking case guide](framework/banking-context.md) — required for all mentors and topics; Embedded Business Learning reinforces Domain 01 across all domains without changing its assessment automatically.
+6. [Roadmap](learning/roadmap.md) và [Learning protocol](learning/session-protocol.md).
+7. Pilot: [03.03.01 Grain & Business Process](knowledge/03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md).
 
 ## Data ownership
 
@@ -21,7 +22,7 @@ Repo công khai: chỉ kiến thức tổng quát, ví dụ giả lập, templat
 
 ## Structure
 
-- framework/ — vision, principles, taxonomy, rubric
+- framework/ — vision, principles, taxonomy, rubric, knowledge mastery and banking case guide
 - knowledge/ — 9 lĩnh vực
 - learning/ — roadmap, protocol, progress, sessions
 - assessment/ — rubric implementation, topic records
@@ -37,7 +38,7 @@ Framework là v0.2; bootstrap repo chưa phải release hoàn chỉnh.
 Domain lead ownership, topic-based sessions. See [agent assignments](framework/agent-assignments.yaml), [learning tracks](learning/tracks.yaml), and [collaboration rules](framework/multi-agent-collaboration.md).
 
 - ChatGPT: Domain 03 — continue the existing Grain pilot.
-- Claude: Domain 06 — start with [onboarding brief](knowledge/06-analytics-data-products/domain-agent-brief.md) and [CLAUDE.md](CLAUDE.md).
+- Claude: Domain 06 — resume from current registered topics using [onboarding brief](knowledge/06-analytics-data-products/domain-agent-brief.md) and [CLAUDE.md](CLAUDE.md).
 - Domains 02 and 09: planned, not yet active.
 
 All agents are replaceable. Read the latest merged state; one topic per session; no automatic merge.
