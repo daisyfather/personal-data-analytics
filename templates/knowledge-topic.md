@@ -9,9 +9,21 @@ related_topics: []
 ---
 # Topic
 
-## Objectives
-## Definition and core principles
-## Trade-offs and failure modes
-## Synthetic banking example
+Follow [knowledge mastery](../framework/knowledge-mastery.md) and [banking context](../framework/banking-context.md) when authoring; adjust these links when copying to the lesson directory.
+
+## Learning objectives and prerequisites
+## Core concepts and definitions
+## Fundamental principles and design rules
+## Mechanisms, mental models and distinctions
+## Trade-offs, failure modes and anti-patterns
+## Worked synthetic Vietnamese banking case
+<!-- Business question, product/process, assumptions, data and validation; use a contrasting context when useful. -->
 ## Practice and validation
-## References and limitations
+<!-- Independent exercise or scenario, expected reasoning/checks; distinguish worked solution from assessment. -->
+## Core Knowledge Requirements
+| Requirement | Tier | Observable check |
+|---|---|---|
+| | Must Master / Must Understand / Should Know / Reference Knowledge | |
+## Mastery and retention checks
+<!-- Unaided checks and delayed retrieval prompts for essentials; no personal scores in public lessons. -->
+## Cross-topic connections, references and limitations

@@ -16,3 +16,8 @@
 - Add `templates/semantic-model-spec.md` and `templates/metric-spec.md`.
 - Record agreed Domain 03 / 06 ownership decisions in the collaboration rules.
 - Domain 03 lesson, progress, assessment and handoff unchanged.
+
+## Knowledge mastery and banking-context learning — 2026-12-07
+- Add shared CKR tiers, independent mastery checks, adaptive retention and principle-driven practical learning guidance.
+- Add diverse synthetic Vietnamese banking case guide; update shared agent entry points, session protocol, four-axis rubric and templates, including Domain 06 brief.
+- Apply to all domains on merge; legacy lessons adopt at next coordinated resume. No taxonomy, active topic state, historical handoff or confirmed assessment changes.
