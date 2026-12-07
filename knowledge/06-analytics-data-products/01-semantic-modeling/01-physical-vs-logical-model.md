@@ -2,105 +2,246 @@
 id: "06.01.01"
 title: "Physical vs Logical Model"
 parent: "06.01"
-version: "0.1"
+version: "0.2"
 language: vi
 prerequisites: []
 recommended: ["03.03.01"]
-related_topics: ["03.03.02", "03.05", "06.01.02", "06.01.03", "06.01.05", "06.01.07", "06.05.05"]
+related_topics: ["03.02", "03.03.02", "03.03.05", "03.05", "06.01.02", "06.01.03", "06.01.05", "06.01.07", "06.05.05"]
 ---
 # Physical vs Logical Model
 
-Topic đầu tiên của 06.01 Semantic Modeling. Không có Required prerequisite. [03.03.01 Grain & Business Process](../../03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md) là Recommended; phần fact/dimension tối thiểu được giải thích ngay trong bài (03.03.02 chưa có lesson).
+Theo [knowledge mastery](../../../framework/knowledge-mastery.md) và [banking context](../../../framework/banking-context.md). Topic mở đầu của 06.01 Semantic Modeling. Mọi ví dụ là giả lập; quy tắc nghiệp vụ trong case là giả định minh họa, không phải chính sách của ngân hàng cụ thể hay quy định pháp lý.
 
-## Objectives
+## Learning objectives and prerequisites
 
-Sau topic này, người học:
+Sau topic này người học:
 
-1. Phân biệt được physical model (dữ liệu được lưu thế nào) với logical model (dữ liệu có nghĩa gì với nghiệp vụ).
-2. Giải thích được semantic layer là một contract và một query generator, và vì sao view tổng hợp cố định chỉ làm được một phần của contract.
-3. Xếp được các thành phần của một hệ thống báo cáo vào đúng lớp (physical / business model / presentation), và so sánh được với cách làm code-first.
-4. Nhận diện được các failure mode của việc tách lớp và chọn được cách đặt semantics phù hợp với tình huống.
+1. Phân biệt physical model và logical (semantic) model, và xếp một thay đổi vào đúng lớp kèm lý do.
+2. Giải thích semantic layer là contract và query generator; chỉ ra phần nào view cố định làm được và phần nào không.
+3. Lập luận về cách cộng gộp của measure từ bản chất đại lượng (stock, flow, value-per-unit).
+4. Mô tả cơ chế query resolution và áp dụng design rule để tránh các anti-pattern.
+5. Chọn nơi đặt semantics (bốn mức) cho một tình huống và giải thích trade-off.
 
-## Definition and core principles
+Prerequisites. Required: không có. Recommended: [03.03.01 Grain & Business Process](../../03-data-architecture-modeling/03-dimensional-modeling/01-grain-business-process.md). Related: 03.02 (nghĩa "logical model" trong ER), 03.03.02 Fact & Dimension (chưa có lesson; bridging tối thiểu bên dưới), 03.03.05 Measure & Aggregation (chưa có lesson).
 
-### Bridging tối thiểu: fact và dimension
+Bridging fact/dimension: fact chứa đo lường của một business process ở một grain xác định; dimension chứa ngữ cảnh để cắt, lọc và nhóm đo lường đó.
 
-Fact chứa các đo lường của một business process ở một grain xác định (ví dụ dư nợ của một khế ước tại một ngày). Dimension chứa ngữ cảnh để cắt và lọc đo lường đó (ngày, khách hàng, sản phẩm, chi nhánh). Nội dung đầy đủ thuộc Domain 03 (03.03.01, 03.03.02).
+## Core concepts and definitions
 
-### Physical vs logical
+| Thuật ngữ | Định nghĩa dùng trong Domain 06 |
+|---|---|
+| Physical model | Cách dữ liệu được lưu: bảng, cột, kiểu, key, partition, index, aggregate table, vị trí (database/schema) |
+| Logical (semantic) model | Nghĩa nghiệp vụ của dữ liệu, độc lập cách lưu: logical table, measure, dimension, hierarchy, relationship, logical grain, business rule, mapping |
+| Semantic layer | Logical model + mapping sang physical + bộ máy sinh truy vấn (+ lớp trình bày) |
+| Measure | Đại lượng đo được, luôn gắn với quy tắc cộng gộp |
+| Dimension / attribute / hierarchy | Ngữ cảnh để cắt và lọc measure; hierarchy là chuỗi level có thứ tự (Vùng > Chi nhánh > PGD) |
+| Logical grain | Một dòng logical của một logical fact đại diện cho gì, viết bằng ngôn ngữ nghiệp vụ |
+| Business rule | Điều kiện quyết định cái gì được tính và tính thế nào (phạm vi, thành phần, tỷ giá, ngày chốt) |
+| Query resolution | Quá trình biến một logical request thành physical SQL |
 
-| | Physical model | Logical model |
+Phân biệt thuật ngữ: trong data modeling cổ điển, "logical data model" là tầng ER chuẩn hóa giữa conceptual và physical (thuộc 03.02). "Logical model" trong Domain 06 là mô hình nghiệp vụ phục vụ truy vấn phân tích. Cùng chữ, khác khái niệm.
+
+## Fundamental principles and design rules
+
+### Nền tảng lý thuyết
+
+Các nguyên lý dưới đây không do công cụ BI đặt ra; chúng có gốc từ lý thuyết cơ sở dữ liệu và kỹ nghệ phần mềm:
+
+- **Data independence** (Codd, 1970; kiến trúc ba schema ANSI/SPARC, 1975–1978). Ứng dụng không nên phụ thuộc vào cách lưu (physical data independence) và nên được che chắn khỏi thay đổi cấu trúc tổng thể (logical data independence). Ba schema external / conceptual / internal tương ứng gần đúng với presentation / business model / physical trong semantic layer. Semantic layer là áp dụng data independence cho tầng phân tích.
+- **Information hiding** (Parnas, 1972). Chia module theo "quyết định thiết kế có khả năng thay đổi", mỗi module che giấu một quyết định. Cách lưu và nghĩa nghiệp vụ là hai quyết định thay đổi vì lý do khác nhau, nên phải tách.
+- **Declarative query** (mô hình quan hệ). Người dùng nói muốn gì, hệ thống quyết định lấy thế nào. Semantic layer nâng mức khai báo từ "SQL trên bảng" lên "measure theo dimension".
+- **Summarizability** (Lenz & Shoshani, 1997). Một phép tổng hợp chỉ đúng khi nhóm không giao nhau (disjointness), phủ đủ (completeness) và phép cộng tương thích với loại đại lượng (type compatibility): flow (lượng phát sinh trong kỳ), stock (trạng thái tại thời điểm), value-per-unit (giá, tỷ lệ, lãi suất). Stock không cộng theo thời gian; value-per-unit không cộng theo chiều nào. Kimball gọi tương ứng là additive / semi-additive / non-additive.
+
+### Nguyên lý nền tảng (NP)
+
+| ID | Nguyên lý | Hệ quả |
 |---|---|---|
-| Trả lời | Dữ liệu được lưu ở đâu, thế nào | Dữ liệu có nghĩa gì với nghiệp vụ |
-| Gồm | Bảng, cột, key, partition, aggregate table | Thực thể, measure, dimension, hierarchy, quy tắc cộng gộp, logical grain |
-| Thay đổi khi | Đổi công nghệ, tối ưu hiệu năng, thêm nguồn | Đổi định nghĩa nghiệp vụ |
+| NP1 | Tách theo lý do thay đổi: nghĩa và cách lưu đổi vì lý do khác nhau | Phép thử: thay đổi có làm số đổi không? Có → logical; không → physical |
+| NP2 | Một nghĩa, một nguồn | Hai bản định nghĩa sẽ lệch nhau theo thời gian (metric drift) |
+| NP3 | Khai báo nghĩa, suy ra truy vấn | Grain câu trả lời đi theo câu hỏi, không bị chốt khi viết view |
+| NP4 | Tính cộng gộp là thuộc tính của đại lượng | Quy tắc cộng thuộc về measure, không thuộc về câu query |
+| NP5 | Độc lập vị trí | Một đối tượng logical có thể được nhiều nguồn vật lý phục vụ (chi tiết, aggregate, partition, nhiều hệ thống) |
 
-Nguyên lý: **tách logical khỏi physical để định nghĩa chỉ nằm một chỗ, còn grain của câu trả lời đi theo câu hỏi**. Tách lớp cho phép đổi cách lưu mà không đổi nghĩa, cho phép nhiều nguồn vật lý (chi tiết, aggregate) cùng phục vụ một đối tượng logical, và cho phép SQL được sinh theo từng câu hỏi.
+### Design rule (DR)
+
+| ID | Rule | Từ |
+|---|---|---|
+| DR1 | Mỗi logical fact có đúng một logical grain, viết bằng thực thể nghiệp vụ chính xác (khế ước nhận nợ, không phải hợp đồng hạn mức) | NP3, NP4 |
+| DR2 | Mỗi business rule sống ở đúng một tầng, tầng đó được ghi lại | NP2 |
+| DR3 | Mỗi measure khai báo cách cộng theo từng dimension; stock không lấy SUM theo thời gian làm mặc định | NP4 |
+| DR4 | Nghĩa khác nhau là measure khác nhau, tên khác nhau (số dư cuối kỳ ≠ số dư bình quân ≠ tích số dư) | NP2, NP4 |
+| DR5 | Presentation chỉ hiện thứ có nghĩa nghiệp vụ; mỗi khái niệm một cột (một ngày nghiệp vụ) | NP1 |
+| DR6 | Người thiết kế đọc được SQL được sinh; measure quan trọng có golden query | NP3, NP5 |
+
+## Mechanisms, mental models and distinctions
 
 ### Contract và query generator
 
-- **Contract**: semantic layer công bố một lời hứa: mỗi measure có đúng một nghĩa và một quy tắc cộng gộp; ai hỏi ở đâu cũng ra cùng một số. Người dùng thấy tên và mô tả, không thấy bảng.
-- **Query generator**: SQL được sinh lúc người dùng hỏi. Cùng measure "dư nợ cuối kỳ" tháng 11, người kéo Vùng nhận `GROUP BY vung`, người kéo Sản phẩm × Nhóm nợ nhận `GROUP BY san_pham, nhom_no`; cả hai chỉ lấy ngày cuối kỳ.
+- Contract: semantic layer công bố một lời hứa: mỗi measure có một nghĩa, một quy tắc cộng; ai hỏi ở đâu cũng ra cùng số.
+- Query generator: SQL được sinh lúc hỏi, theo cột người dùng chọn.
 
-View cố định chốt sẵn join, mức group by và filter ngay lúc viết. Một tầng view phân lớp (view nền ở grain chi tiết chứa toàn bộ quy tắc định nghĩa; view tổng hợp chỉ `SELECT` từ view nền) đạt được một nửa contract. Hai thứ view không làm được: sinh SQL theo câu hỏi, và gắn quy tắc cộng gộp vào measure. Một view chỉ là dữ liệu; `SUM(du_no)` qua 30 ngày vẫn chạy và ra số gấp 30 lần mà không có lỗi.
+View cố định chốt join, mức group by và filter khi viết. View phân tầng (view nền chứa toàn bộ rule ở grain chi tiết, view tổng hợp chỉ đọc từ view nền) đạt một phần contract (NP2) nhưng không sinh truy vấn theo câu hỏi (NP3) và không gắn được quy tắc cộng vào measure (NP4): `SUM(so_du)` qua 30 ngày trên view nền vẫn chạy, không có lỗi.
 
-## Three knowledge layers
+### Query resolution: 8 bước
 
-| Lớp | Nội dung trong topic này |
-|---|---|
-| Universal principle | Tách nghĩa khỏi cách lưu; định nghĩa ở một chỗ; SQL sinh theo câu hỏi; quy tắc cộng gộp thuộc về measure |
-| Implementation patterns | Mô hình ba lớp trong BI tool; semantic model khai báo trên model transformation (code-first, headless); semantics trong mart dưới dạng view phân tầng |
-| Technology mapping (Oracle Analytics, tham chiếu chính) | Physical layer; Business Model and Mapping layer (logical table, logical column, aggregation rule, Logical Table Source); Presentation layer (subject area). Direct database request / SQL viết tay đi vòng qua Business Model and Mapping layer |
-| Technology mapping (dbt Semantic Layer, đối chiếu) | Semantic model gắn với một dbt model; entity (join key: primary, unique, foreign, natural), dimension (categorical, time), simple metric kèm `agg`; từ v1.12 simple metric thay cho measure; không có presentation layer riêng, BI tool gọi API và MetricFlow sinh SQL |
+1. Nhận logical request: measure, attribute, filter (trong OAS là Logical SQL).
+2. Xác định logical fact chứa measure.
+3. Tìm join path trong logical model.
+4. Xác định grain của câu trả lời từ các attribute được chọn.
+5. Chọn nguồn vật lý đủ chi tiết cho grain đó (aggregate navigation, xem 06.01.03).
+6. Ghép business rule, filter người dùng, security filter.
+7. Áp quy tắc cộng theo từng dimension.
+8. Sinh physical SQL, đẩy xuống database, trả kết quả (có thể cache).
 
-Theo tài liệu Oracle, tách Physical khỏi business model cho phép "federate multiple physical sources to the same logical object, enabling aggregate navigation and partitioning"; ở runtime, BI Server đánh giá Logical SQL trên business model rồi dùng mapping để chọn bảng vật lý phù hợp.
+Truy vấn SQL viết tay trực tiếp (direct query) bỏ qua bước 2–7: người viết tự làm, mỗi báo cáo một lần.
 
-## Trade-offs and failure modes
+### Hành vi cộng gộp theo loại đại lượng
 
-### Failure modes
-
-1. **Business model là bản sao của physical**: mỗi bảng thành một logical table, giữ tên kỹ thuật. Có ba lớp nhưng không có tách biệt.
-2. **Logic chia ba nơi**: một phần trong view, một phần trong công thức business model, một phần trong SQL của analysis. Khi số lệch, không ai biết nguồn sự thật. Quy tắc: mỗi quy tắc định nghĩa sống ở đúng một tầng, và ghi lại tầng đó.
-3. **Không khai báo logical grain**: hai fact khác grain (dư nợ khế ước × ngày, giải ngân theo giao dịch) gộp vào một logical fact gây fan-out.
-4. **Lộ physical lên presentation**: nhiều cột ngày, tên cột kỹ thuật; người dùng chọn nhầm, số sai im lặng.
-5. **Trừu tượng hóa quá tay**: SQL sinh ra tệ hoặc che vấn đề hiệu năng. Người thiết kế vẫn phải đọc được SQL được sinh.
-
-### Chọn nơi đặt semantics
-
-| | View + SQL trực tiếp | Semantic model trong BI tool | Headless semantic layer |
+| Loại | Ví dụ ngân hàng | Theo các chiều thường | Theo thời gian |
 |---|---|---|---|
-| Hợp khi | Báo cáo cố định, ít người dùng, cần giao nhanh | Nhiều người tự cắt số trong một BI tool | Nhiều tool (kể cả AI) dùng chung định nghĩa |
-| Định nghĩa | Rải rác ở view và từng báo cáo | Một chỗ, gắn với BI tool | Một chỗ, version cùng code |
-| Rủi ro chính | Definition sprawl, metric drift | Model lịch sử khó sửa | Thêm hệ thống phải vận hành |
+| Flow | Doanh số giải ngân, tiền nộp, phí thu | SUM | SUM |
+| Stock | Dư nợ, số dư tiền gửi, hạn mức còn lại | SUM (sau quy đổi cùng đơn vị) | LAST (cuối kỳ) hoặc AVG có trọng số (bình quân); SUM chỉ là tích số dư |
+| Value-per-unit | Lãi suất, tỷ giá, tỷ lệ NPL | Không cộng; tính lại từ tử/mẫu | Không cộng |
 
-Khóa cứng đầu ra (số tính sẵn ở grain cố định, người dùng dùng nguyên) là trade-off hợp lý cho báo cáo quản trị định kỳ: đổi linh hoạt lấy chắc chắn. Cái giá: mỗi câu hỏi mới cần một view mới; khi view không trả lời được, người dùng xuất Excel và tự cộng, đẩy lỗi ra ngoài tầm kiểm soát.
+## Trade-offs, failure modes and anti-patterns
 
-Với semantic model lịch sử cần tôn trọng, dùng cách thay dần (strangler): dựng business model hoặc subject area mới song song, chuyển từng metric, đối soát cũ và mới, rồi mới khai tử. Chi tiết ở 06.05.05.
+### Bốn mức đặt semantics
 
-## Synthetic banking example
+| Mức | Cách làm | Phù hợp | Rủi ro chính |
+|---|---|---|---|
+| 0 | SQL riêng trong từng báo cáo | Báo cáo một lần, thử nghiệm | Mỗi báo cáo một định nghĩa |
+| 1 | View phân tầng trong mart | Ít báo cáo, cố định, cần nhanh | Definition sprawl khi câu hỏi tăng |
+| 2 | Semantic model trong BI tool | Nhiều người tự cắt số trong một công cụ | Model lịch sử khó sửa, phụ thuộc công cụ |
+| 3 | Headless semantic layer | Nhiều công cụ và AI dùng chung định nghĩa | Thêm hệ thống phải vận hành |
 
-Ngân hàng giả lập "NH Phương Nam" có `fct_du_no_khe_uoc_ngay` (một dòng = dư nợ của một khế ước nhận nợ tại một ngày nghiệp vụ) và `fct_giai_ngan` (một dòng = một giao dịch giải ngân). Cách làm chỉ có view tạo ra `v_du_no_chi_nhanh_thang`, `v_du_no_san_pham_thang`, `v_du_no_rm_ngay`..., mỗi view chứa một bản copy định nghĩa dư nợ (loại trạng thái đã tất toán, đã bán nợ, đã xử lý rủi ro; chỉ lấy gốc; quy đổi theo tỷ giá cuối ngày). Khi định nghĩa đổi, phải sửa và đối soát từng view.
+Năm câu hỏi quyết định: số báo cáo dùng chung measure; tần suất câu hỏi mới; tốc độ đổi định nghĩa; số nguồn vật lý cho một đối tượng logical; năng lực làm chủ model. Khóa cứng đầu ra (số tính sẵn ở grain cố định) là trade-off hợp lý cho báo cáo định kỳ: đổi linh hoạt lấy chắc chắn; cái giá là view tăng theo số câu hỏi và người dùng tự cộng lại ngoài hệ thống.
 
-Trong mô hình ba lớp: hai bảng fact, các bảng dimension và các view tổng hợp nằm ở physical; measure "dư nợ" (SUM theo các chiều thường, lấy giá trị ngày cuối theo thời gian) và các quy tắc định nghĩa nằm ở business model, các view tổng hợp được khai báo thành nguồn aggregate; subject area cho khối kinh doanh chỉ hiện một cột ngày nghiệp vụ và tên nghiệp vụ.
+### Anti-pattern
 
-Lưu ý khi khai báo grain: dùng đúng tên thực thể nghiệp vụ (khế ước nhận nợ, không phải hợp đồng tín dụng hạn mức). "Các chiều khác cộng được" có ngoại lệ: dư nợ nguyên tệ chỉ cộng sau quy đổi; số khách hàng có dư nợ là distinct count (06.01.05).
+| Anti-pattern | Biểu hiện | Vi phạm | Phát hiện |
+|---|---|---|---|
+| Trộn grain trong một logical fact | Fan-out, số nhân bản | DR1 | Grain test, golden query |
+| Stock SUM theo thời gian | Số dư quý gấp ~90 lần | DR3 | Golden query |
+| Logic chia nhiều tầng | Hai báo cáo cùng tên ra hai số | DR2 | Đối soát hai đường, danh mục rule |
+| Rule mơ hồ (tỷ giá ngày nào) | Số kỳ đã đóng tự đổi | DR2 | Chạy lại kỳ đã đóng |
+| Lộ cột kỹ thuật | Lọc nhầm ngày ETL | DR5 | Review presentation |
+| Logical là bản sao physical | Người dùng vẫn phải biết join | NP1 | Review model |
+| Không ai đọc SQL được sinh | Chậm, không trúng aggregate | DR6 | Đọc query log |
+
+Thay semantic model lịch sử: thay dần (strangler): dựng song song, chuyển từng measure, đối soát, rồi khai tử (06.05.05).
+
+## Worked synthetic Vietnamese banking case
+
+### Case chính: tiền gửi CASA
+
+Câu hỏi nghiệp vụ: "Số dư CASA theo vùng, quý 4" và "Tiền nộp theo vùng, quý 4".
+
+Embedded Business Learning: CASA (tiền gửi không kỳ hạn: tài khoản thanh toán, tiết kiệm không kỳ hạn) là nguồn vốn chi phí thấp, nên ngân hàng theo dõi CASA ratio (CASA / tổng huy động) vì nó ảnh hưởng chi phí vốn và NIM. Vòng đời: mở tài khoản → nộp/rút/chuyển → tính lãi không kỳ hạn → phong tỏa/đóng. Loại tài khoản nào thuộc CASA (ví dụ ký quỹ) là chính sách riêng từng ngân hàng; ở đây là giả định minh họa. Dữ liệu sinh ra: số dư cuối ngày (stock) và giao dịch (flow). Liên kết Domain 01: 01.02, 01.03, 01.04.
+
+Physical:
+
+```
+fct_so_du_tk_ngay (tai_khoan_id, ngay, so_du_quy_doi)
+fct_gd_tien_gui   (gd_id, tai_khoan_id, ngay, loai_gd, so_tien_quy_doi, trang_thai)
+dim_tai_khoan     (tai_khoan_id, loai_tk, chi_nhanh_id)
+dim_chi_nhanh     (chi_nhanh_id, ten_chi_nhanh, vung)
+```
+
+Logical: "Số dư CASA" (grain: một tài khoản × một ngày; rule loại tài khoản; LAST theo thời gian, SUM chiều khác). "Tiền nộp" (grain: một giao dịch; rule `loai_gd = 'nộp'` và loại giao dịch hủy; SUM mọi chiều).
+
+SQL được sinh cho "Số dư CASA theo vùng, quý 4":
+
+```sql
+SELECT c.vung, SUM(f.so_du_quy_doi) AS so_du_casa
+FROM fct_so_du_tk_ngay f
+JOIN dim_tai_khoan t ON t.tai_khoan_id = f.tai_khoan_id
+JOIN dim_chi_nhanh c ON c.chi_nhanh_id = t.chi_nhanh_id
+WHERE t.loai_tk IN ('thanh toán','tiết kiệm KKH')
+  AND f.ngay = DATE '2026-12-31'
+GROUP BY c.vung;
+```
+
+Với "Tiền nộp" chỉ bước 7 khác: SUM cả khoảng `2026-10-01`–`2026-12-31`. Cùng hình thức câu hỏi, khác SQL, vì quy tắc cộng nằm ở measure.
+
+Kiểm tra: golden query trên dữ liệu mẫu; không measure nào thuộc loại stock có SUM theo thời gian; số dư cuối quý khớp với báo cáo huy động đã chốt.
+
+### Case đối chiếu: dư nợ cho vay đa tiền tệ
+
+Dữ liệu mẫu (đơn vị giả lập), tỷ giá USD ngày 30/11 = 25:
+
+| Khế ước | Vùng | Ngày | Tiền | Dư nợ gốc nguyên tệ | Trạng thái |
+|---|---|---|---|---|---|
+| KU1 | HCM | 29/11, 30/11 | VND | 1000, 1000 | hoạt động |
+| KU2 | HCM | 29/11, 30/11 | USD | 20, 20 | hoạt động |
+| KU3 | HCM | 29/11, 30/11 | VND | 500, 0 | 30/11 đã tất toán |
+
+"Dư nợ vùng HCM tháng 11": SUM thẳng ra 2540 (cộng hai ngày, trộn tiền tệ); chỉ lấy 30/11 ra 1020 (chưa quy đổi); đúng là 1500. Bốn quyết định (ngày chốt, tỷ giá, trạng thái, thành phần) không nằm trong physical model; logical model ghi chúng thành rule một lần. EBL: dư nợ là stock ở mức khế ước nhận nợ; một hợp đồng hạn mức có thể có nhiều khế ước; liên kết 01.03, 01.04, 01.05.
+
+### Ba cách hiện thực cùng bài toán
+
+| | View phân tầng | OAS (RPD / Semantic Modeler) | dbt Semantic Layer |
+|---|---|---|---|
+| Rule phạm vi | Trong view nền | Điều kiện của Logical Table Source | Trong model transformation |
+| Công thức quy đổi | Cột trong view nền | Logical column | Cột trong model |
+| "Cuối kỳ" | Viết lại trong từng view tổng hợp | Aggregation rule theo dimension (LAST theo time dimension có chronological key) | `non_additive_dimension` trên simple metric |
+| Cắt thêm chiều mới | View mới | Thêm dimension | Thêm dimension |
+| Người dùng | Ai đọc view | Trong OAS | Mọi công cụ qua API |
+
+Lớp công cụ là Reference/Should Know; nguyên lý ở trên không đổi giữa ba cách.
 
 ## Practice and validation
 
-Bài tập E1 (rút gọn cho 06.01.01), dùng case trên:
+Bài tập độc lập (bối cảnh thẻ tín dụng, khác case đã giải). EBL tối thiểu: giao dịch thẻ đi qua authorization (giữ hạn mức), clearing (thông tin tài chính), posting (ghi nhận vào dư nợ thẻ), có thể có reversal/refund; trình tự cụ thể phụ thuộc tổ chức thẻ và ngân hàng (minh họa, liên kết 01.02, 01.03, 01.05).
 
-- a) Logical grain cho từng logical fact, mỗi fact một câu.
-- b) Bốn quy tắc định nghĩa dư nợ (trạng thái, thành phần, tỷ giá, ngày chốt): đặt ở tầng nào (view, business model hay báo cáo), vì sao.
-- c) Presentation cho khối kinh doanh: hiện gì, cố ý giấu gì.
-- d) Bước đầu tiên chuyển một báo cáo dùng SQL trực tiếp sang business model mà không vỡ phần lịch sử.
+Physical giả lập: `fct_authorization`, `fct_posting`, `fct_so_du_the_ngay`, `dim_the`, `dim_merchant`, `dim_ngay`.
 
-Tiêu chí: grain dùng đúng thực thể nghiệp vụ; mỗi quy tắc nằm ở đúng một tầng và có lý do; không lộ chi tiết vật lý; bước chuyển đổi có đối soát và đường lùi. Thực hành hằng ngày: lời giải lưu dạng text trong version control, kèm ghi chú quyết định.
+1. Viết logical grain cho từng logical fact.
+2. Phân loại measure: doanh số giao dịch đã posting, số tiền authorization, dư nợ thẻ cuối ngày, hạn mức khả dụng, tỷ lệ sử dụng hạn mức; cho biết flow / stock / value-per-unit và cách cộng theo thời gian.
+3. Nêu business rule nào phải nằm ở đúng một tầng và tầng nào.
+4. Chẩn đoán: báo cáo A "doanh số thẻ tháng 11" lớn hơn báo cáo B 4%. A đọc authorization, B đọc posting. Giải thích và đề xuất định nghĩa chuẩn.
+5. Chọn mức đặt semantics (0–3) cho một ngân hàng muốn cả dashboard OAS và chatbot hỏi số; nêu lý do.
 
-## References and limitations
+Lời giải mẫu không công bố cùng bài tập để giữ tính độc lập của kiểm tra.
 
-- Oracle, [About Layers in the Oracle BI Repository](https://docs.oracle.com/en/middleware/bi/analytics-server/metadata-oas/layers-oracle-bi-repository.html) (Oracle Analytics Server). Đã đọc 2026-12-06.
-- Oracle, [Plan the Logical Layer](https://docs.oracle.com/en/middleware/bi/analytics-server/datamodel-oas/plan-logical-layer.html) (Oracle Analytics Server, Semantic Modeler). Đã đọc 2026-12-06.
-- dbt Labs, [Semantic models](https://docs.getdbt.com/docs/build/semantic-models) (áp dụng dbt v1.12 trở lên). Đã đọc 2026-12-06.
-- Ralph Kimball, Margy Ross, *The Data Warehouse Toolkit*, 3rd ed.
+## Core Knowledge Requirements
 
-Giới hạn: chi tiết Logical Table Source, content level và aggregate navigation chưa được kiểm chứng trong bài này, sẽ kiểm chứng khi viết 06.01.03. Cú pháp dbt Semantic Layer thay đổi theo phiên bản; kiểm tra lại trước khi dùng. Mọi ví dụ là giả lập.
+| ID | Requirement | Tier | Observable check |
+|---|---|---|---|
+| M1 | Phân biệt physical và logical; xếp thay đổi vào đúng lớp kèm lý do | Must Master | Phân loại các thay đổi ở case mới, giải thích bằng NP1 |
+| M2 | Semantic layer là contract và query generator; view cố định chỉ đạt một phần | Must Master | Giải thích không gợi ý trên sản phẩm khác |
+| M3 | Cách cộng là thuộc tính của đại lượng (flow/stock/value-per-unit) | Must Master | Phân loại measure mới và nêu sai số khi cộng sai |
+| M4 | Mỗi rule một tầng; chẩn đoán số lệch do logic chia tầng | Must Master | Error diagnosis: liệt kê giả thuyết, cách xác minh, cách sửa bền vững |
+| U1 | Thành phần logical model; logical grain bằng ngôn ngữ nghiệp vụ | Must Understand | Viết grain cho fact mới |
+| U2 | Query resolution 8 bước | Must Understand | Mô tả các bước cho query mẫu |
+| U3 | Bốn mức và năm câu hỏi quyết định | Must Understand | Chọn mức cho tình huống, có trade-off |
+| U4 | Anti-pattern và kiểm tra tương ứng | Must Understand | Ghép lỗi với design rule và kiểm tra |
+| U5 | Ánh xạ OAS Physical / BMM / Presentation; direct query bỏ qua BMM | Must Understand | Xếp thành phần vào đúng lớp |
+| S1 | Nền tảng lý thuyết (data independence, information hiding, summarizability); khái niệm dbt Semantic Layer; hai nghĩa "logical model" | Should Know | Nhận ra và nêu nguồn |
+| R1 | Cú pháp YAML, màn hình cấu hình RPD | Reference Knowledge | Tra cứu đúng khi cần |
+
+## Mastery and retention checks
+
+Câu hỏi truy hồi không xem tài liệu (đổi bối cảnh mỗi lần):
+
+- Một thay đổi bất kỳ (đổi partition, đổi định nghĩa, thêm aggregate, đổi tỷ giá quy đổi): thuộc lớp nào, vì sao?
+- Vì sao view phân tầng không thay thế được semantic layer hoàn toàn? Nêu hai điều view không làm được.
+- Cho ba measure ở một sản phẩm mới: loại đại lượng và cách cộng theo thời gian.
+- Hai báo cáo cùng tên lệch số: các giả thuyết, thứ tự kiểm tra, cách sửa để không lặp lại.
+
+Lịch mặc định cho Must Master: khoảng +1, +7, +30, +90 ngày sau khi đạt kiểm tra độc lập. Kết quả cá nhân lưu ở kho riêng, không lưu trong repo.
+
+## Cross-topic connections, references and limitations
+
+Kết nối: 03.03.01 (grain, fan-out), 03.03.05 (additivity, canonical), 06.01.02 (logical grain và level), 06.01.03 (aggregate navigation, bước 5), 06.01.05 (semantic aggregation, mở rộng M3), 06.01.07 (kiến trúc semantic), 06.05.05 (thay đổi và khai tử).
+
+Tham khảo:
+
+- E. F. Codd, "A Relational Model of Data for Large Shared Data Banks", *Communications of the ACM*, 1970 (data independence).
+- ANSI/X3/SPARC Study Group on DBMS, Interim Report (1975) và báo cáo cuối (Tsichritzis & Klug, 1978) (kiến trúc ba schema).
+- D. L. Parnas, "On the Criteria To Be Used in Decomposing Systems into Modules", *Communications of the ACM*, 1972.
+- H.-J. Lenz, A. Shoshani, "Summarizability in OLAP and Statistical Data Bases", SSDBM 1997.
+- R. Kimball, M. Ross, *The Data Warehouse Toolkit*, 3rd ed. (additive, semi-additive, non-additive facts).
+- Oracle, [About Layers in the Oracle BI Repository](https://docs.oracle.com/en/middleware/bi/analytics-server/metadata-oas/layers-oracle-bi-repository.html), [Plan the Logical Layer](https://docs.oracle.com/en/middleware/bi/analytics-server/datamodel-oas/plan-logical-layer.html). Đọc 2026-12-06.
+- dbt Labs, [Semantic models](https://docs.getdbt.com/docs/build/semantic-models), [Simple metrics](https://docs.getdbt.com/docs/build/simple) (dbt v1.12+). Đọc 2026-12-06/07.
+
+Giới hạn: phân loại flow/stock/value-per-unit được trình bày theo cách các tài liệu OLAP thường trích dẫn Lenz & Shoshani; cần đối chiếu bản gốc trước khi trích nguyên văn. Chi tiết Logical Table Source, content level và chronological key của OAS sẽ được kiểm chứng kỹ ở 06.01.03 và 06.01.05. Tham số con của `non_additive_dimension` thay đổi theo phiên bản dbt. Mọi số liệu là giả lập.

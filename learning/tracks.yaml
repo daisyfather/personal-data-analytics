@@ -10,9 +10,9 @@ tracks:
   - id: B
     name: Analytics & Data Products
     domain_ids: ["06"]
-    status: onboarding
-    entry_ref: "06.01"
-    entry_kind: knowledge_group
+    status: active
+    entry_ref: "06.01.01"
+    entry_kind: topic
   - id: C
     name: Analytical Thinking
     domain_ids: ["02"]
