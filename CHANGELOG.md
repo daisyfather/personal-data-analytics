@@ -26,3 +26,8 @@
 - Extend the shared banking guide with five business lenses, canonical Domain 01 mapping, proportional teaching and descriptive handoff requirements.
 - Update shared agent entry points, mastery standard, protocol, collaboration, templates, Domain 01 overview and Domain 06 brief. Resume from latest merged main without resetting existing sessions.
 - No taxonomy, assignments, historical handoffs, topic progress or personal competency changes. Business exposure is not formal Domain 01 mastery.
+
+## Knowledge management and Git branching rules — 2026-12-07
+- Add reusable learning outputs, canonical storage, durable clarification capture, milestone review sheets/maps and domain handbooks; add templates and clarification directory guide.
+- Standardize branch naming, scope, concurrency and owner-authorized merge; apply to all new and resumed sessions.
+- Align agent entry points, protocol and templates. Preserve existing taxonomy, branches, progress, assessments and historical handoffs.
