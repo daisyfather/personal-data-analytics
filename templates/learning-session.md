@@ -15,4 +15,8 @@
 - Evidence references (non-sensitive only):
 - Four-axis proposal (private if personal):
 - Next action:
-- Files changed / blockers:
+- Canonical knowledge note (updated or unchanged with reason):
+- Durable insights / clarification / case references:
+- Milestone output (review sheet/map/handbook if applicable):
+- Artifact status (committed / pending PR / merged / chat-only), branch / PR / commit:
+- Files changed / blockers / unavailable historical content:
