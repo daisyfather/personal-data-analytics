@@ -9,3 +9,8 @@ proposals: []
 # Each proposal: id, date, assessor, axis, level, rationale, evidence_refs, limitations.
 # Public store: placeholders only. Personal records remain private.
 evidence: []
+
+# CKR item evidence belongs in authorized private records, not public topic files.
+# Suggested private item record: requirement_id, tier, state (unverified/developing/
+# demonstrated/retained), check_date, case, independence, outcome, gaps, next_review.
+# Knowledge L3+ proposal must address applicable Must Master checks; see rubric.
