@@ -191,7 +191,7 @@ Lớp công cụ là Reference/Should Know; nguyên lý ở trên không đổi 
 
 ## Important insights and misconceptions
 
-Chắt lọc từ các buổi học 2026-12-06 và 2026-12-07 (chỉ giữ phần tổng quát, không có thông tin cá nhân).
+Chắt lọc từ các buổi học 2026-12-06 đến 2026-12-09 (chỉ giữ phần tổng quát, không có thông tin cá nhân).
 
 | # | Nhầm lẫn hay gặp | Hiểu đúng |
 |---|---|---|
@@ -205,6 +205,12 @@ Chắt lọc từ các buổi học 2026-12-06 và 2026-12-07 (chỉ giữ phầ
 | 8 | "Logical model là tầng ER chuẩn hóa" | Đó là nghĩa của 03.02. Trong Domain 06, logical model là mô hình nghiệp vụ phục vụ truy vấn phân tích. |
 | 9 | "Thay đổi nào cũng là thay đổi model" | Phép thử NP1: thay đổi có làm số đổi không? Có là logical; không là physical (partition, aggregate, index). |
 | 10 | "Model lịch sử khó sửa thì giữ nguyên hoặc làm lại toàn bộ" | Thay dần (strangler): dựng song song, chuyển từng measure, đối soát, rồi khai tử. |
+| 11 | "Grain nên viết theo góc nhìn khách hàng: một lần quẹt thẻ là một thanh toán" | Tách grain declaration (cho người thiết kế, chính xác về sự kiện dữ liệu ghi lại) khỏi presentation label (cho người dùng, dễ hiểu). Với khách, authorization, clearing, posting đều là "thanh toán"; dữ liệu ghi theo góc nhìn ngân hàng, và một lần quẹt có thể sinh nhiều yêu cầu phê duyệt (từ chối rồi quẹt lại, incremental authorization). |
+| 12 | "Đúng loại đại lượng thì cộng đúng" | Measure còn có thực thể sở hữu (owner entity). Hạn mức thuộc tài khoản thẻ, không thuộc thẻ; lưu ở grain mịn hơn thực thể sở hữu thì giá trị lặp và SUM phồng (vi phạm disjointness). Quy tắc loại này do nghiệp vụ quyết định, không suy ra từ kiểu dữ liệu: phải hỏi và ghi vào spec. |
+| 13 | "Không rành nghiệp vụ thì không xác định được thực thể sở hữu" | Hỏi theo thứ tự: con số là thuộc tính của cái gì (chứng từ ghi tên ai); phép thử nhân đôi (thêm một dòng con, con số có đổi không); ai quyết định và thay đổi nó; kiểm bằng dữ liệu (`COUNT(DISTINCT value)` theo thực thể cha); đối soát với số chính thức; hỏi nghiệp vụ bằng câu đóng về hệ quả khi cộng. |
+| 14 | "Định nghĩa ra đúng số là định nghĩa tốt" | Một định nghĩa xuất phát từ sự kiện sai (authorization) rồi trừ dần ngoại lệ vẫn là thiết kế tồi: ngoại lệ chưa lường trước sẽ làm sai số. Định nghĩa chuẩn xuất phát từ sự kiện đúng (bút toán đã ghi nhận). |
+| 15 | "Định nghĩa metric có thể nhắc tên bảng, tên cột" | Hai tầng: định nghĩa nghiệp vụ (ngôn ngữ nghiệp vụ, không tên bảng) và đặc tả semantic (logical fact, measure, rule); tên physical chỉ xuất hiện ở phần mapping. |
+| 16 | "Logical table và physical table luôn 1-1" | Bốn kiểu quan hệ: 1–1; 1 logical – nhiều physical (chi tiết + aggregate, tách năm, hiện tại/lịch sử); nhiều logical – 1 physical (role-playing date, một bảng chứa nhiều loại sự kiện); nhiều–nhiều. 1-1 là tự nhiên khi mart đã dimensional, chỉ thành anti-pattern khi logical không thêm tên nghiệp vụ, rule, hierarchy hay khả năng đổi nguồn. Phép thử: đổi bảng vật lý thì logical có giữ nguyên không? Đặt tên hai không gian khác nhau và ghi kèm mapping. |
 
 ## Practice and validation
 
