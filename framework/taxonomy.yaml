@@ -246,7 +246,7 @@ topics:
   - id: "06.01.01"
     parent: "06.01"
     title: "Physical vs Logical Model"
-    path: null
+    path: "knowledge/06-analytics-data-products/01-semantic-modeling/01-physical-vs-logical-model.md"
   - id: "06.01.02"
     parent: "06.01"
     title: "Logical Grain & Level-based Modeling"
