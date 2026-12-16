@@ -19,7 +19,7 @@ assignments:
     status: unassigned
   - domain_id: "06"
     lead_agent: "Claude"
-    status: assigned
+    status: active
   - domain_id: "07"
     lead_agent: null
     status: unassigned
