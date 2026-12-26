@@ -1,7 +1,7 @@
 topic_id: "06.01.01"
 status: studying
-updated: "2026-12-09"
+updated: "2026-12-26"
 lesson: "knowledge/06-analytics-data-products/01-semantic-modeling/01-physical-vs-logical-model.md"
-latest_handoff: "learning/sessions/06.01.01/2026-12-09-session-02.md"
-next_action: "Kiểm tra ngắn M1 (phép thử thay đổi) và M2 (contract vs query generator) ở bối cảnh sản phẩm mới, rồi chuyển 06.01.02."
+latest_handoff: "learning/sessions/06.01.01/2026-12-26-session-03.md"
+next_action: "Bắt đầu 06.01.02; ôn lại M1 (aggregate/LTS) và M2 (contract vs generator) ở mốc +7 ngày rồi đề xuất reviewed."
 prerequisite_status: "no required prerequisites; 03.03.01 recommended"
