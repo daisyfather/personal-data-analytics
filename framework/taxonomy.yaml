@@ -250,7 +250,7 @@ topics:
   - id: "06.01.02"
     parent: "06.01"
     title: "Logical Grain & Level-based Modeling"
-    path: null
+    path: "knowledge/06-analytics-data-products/01-semantic-modeling/02-logical-grain-level-modeling.md"
   - id: "06.01.03"
     parent: "06.01"
     title: "Logical Table Sources & Aggregate Navigation"
